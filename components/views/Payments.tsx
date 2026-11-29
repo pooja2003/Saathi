@@ -36,7 +36,7 @@ export default function Payments({ facts, lang }: { facts: Facts; lang: Lang }) 
         <Panel title={t("Failed payments", "फ़ेल हुए पेमेंट", "फेल झालेले पेमेंट")}>
           <div className="bg-surface-c rounded-md p-4 text-[14px] leading-[1.6] text-ink font-medium">{failFinding(lang, facts)}</div>
           <div className="mt-6 pt-5 border-t border-outline-variant">
-            <Label className="mb-4">{t("Why they failed", "क्यों फ़ेल हुए", "का फेल झाले")}</Label>
+            <Label className="mb-4">{t("Why they failed, last 14 days", "क्यों फ़ेल हुए, पिछले 14 दिन", "का फेल झाले, मागचे 14 दिवस")}</Label>
             <Split parts={[
               { label: t("Bank timeout", "बैंक टाइमआउट", "बँक टाइमआउट"), value: x.technical, color: "#002E6E" },
               { label: t("Customer left mid payment", "ग्राहक बीच में चला गया", "ग्राहक मध्येच निघून गेला"), value: x.congestion, color: "#B4271F" },
