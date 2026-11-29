@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --primary:#002E6E;            --on-primary:#FFFFFF;
+  --primary-container:#D9E2FF;  --on-primary-container:#001943;
+  --primary-dim:#AFC6FF;
+
+  --secondary:#00BAF2;          --on-secondary:#001943;
+  --secondary-container:#C0E8FF;--on-secondary-container:#001E2B;
+  --secondary-text:#006686;
+
+  --surface:#FAF9FF;
+  --surface-container-lowest:#FFFFFF;
+  --surface-container-low:#F3F3FA;
+  --surface-container:#EEEDF4;
+  --surface-container-high:#E8E7EF;
+  --surface-container-highest:#E2E2E9;
+  --on-surface:#1A1B20;
+  --on-surface-variant:#424754;
+  --outline:#727785;
+  --outline-variant:#C2C6D6;
+
+  --error:#B4271F;   --error-container:#FFDAD5;   --on-error-container:#410001;
+  --success:#006C4E; --success-container:#97F5CC; --on-success-container:#002115;
+  --warning:#A43D00; --warning-container:#FFDBCD; --on-warning-container:#360F00;
+
+  color-scheme: light;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--surface);
+  color:var(--on-surface);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-family:Inter,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:14px;
+}
+
+.tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+.scroll{overflow-y:auto;overscroll-behavior:contain}
+.scroll::-webkit-scrollbar{width:10px;height:10px}
+.scroll::-webkit-scrollbar-thumb{background:var(--outline-variant);border-radius:10px;border:3px solid var(--surface)}
+.scroll::-webkit-scrollbar-track{background:transparent}
+.hidescroll::-webkit-scrollbar{display:none}
+.hidescroll{scrollbar-width:none}
+
+/* ---- state layers: overlay currentColor, never swap the base ----
+   In the components layer so Tailwind's own positioning utilities, which come
+   later, still win. Otherwise .state's position:relative silently unpins
+   anything marked fixed or absolute. */
+@layer components{
+  .state{position:relative;isolation:isolate}
+  .state::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;background:currentColor;
+    opacity:0;transition:opacity 150ms cubic-bezier(.2,0,0,1);pointer-events:none;
+  }
+  .state:hover::after{opacity:.08}
+  .state:focus-visible::after{opacity:.10}
+  .state:active::after{opacity:.10}
+}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* ---- motion ---- */
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+
+.view > *{animation:riseIn 300ms cubic-bezier(.05,.7,.1,1) both}
+.view > *:nth-child(2){animation-delay:40ms}
+.view > *:nth-child(3){animation-delay:80ms}
+.view > *:nth-child(4){animation-delay:120ms}
+.view > *:nth-child(n+5){animation-delay:160ms}
+
+.chart-line{stroke-dasharray:1;stroke-dashoffset:1;
+  animation:drawLine 500ms cubic-bezier(.05,.7,.1,1) forwards 120ms}
+
+.bar-fill{transform-origin:left;animation:growX 500ms cubic-bezier(.05,.7,.1,1) both 80ms}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:1ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:1ms !important;
+    scroll-behavior:auto !important;
+  }
+  .chart-line{stroke-dashoffset:0 !important}
+  .bar-fill{transform:none !important}
+}
